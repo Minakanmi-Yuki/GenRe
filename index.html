@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GenRe | Towards Generalist 6-DoF Grasp Quality Estimation via Equivariant Heterogeneous Graph Networks</title>
+  <meta name="description" content="GenRe trains and benchmarks grasp quality estimators across 19 frozen detectors. Explore GE-HGN in 3D, compare rankings on GraspNet-1Billion and GraspClutter6D, and watch the robot demo.">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="citation_title" content="Towards Generalist 6-DoF Grasp Quality Estimation via Equivariant Heterogeneous Graph Networks">
+  <meta name="citation_author" content="Jibao Yuan"><meta name="citation_author" content="Zixiang Zhao">
+  <meta name="citation_author" content="Wensong Xu"><meta name="citation_author" content="Shaofei Chen">
+  <meta name="citation_date" content="2026/12/22">
+  <meta name="citation_arxiv_id" content="2612.38039">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.38039">
+  <meta property="og:title" content="GenRe · Generalist 6-DoF Grasp Quality Estimation">
+  <meta property="og:description" content="Explore grasp rankings on unseen detectors in 3D, compare benchmark results, and watch the robot demo.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://minakanmi-yuki.github.io/GenRe/">
+  <meta property="og:url" content="https://minakanmi-yuki.github.io/GenRe/">
+  <meta property="og:image" content="https://minakanmi-yuki.github.io/GenRe/assets/media/social-cover.jpg">
+  <link rel="icon" href="assets/icons/genre.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="ranking.css">
+  <script defer src="data.js"></script>
+  <script defer src="assets/teaser.js"></script>
+  <script defer src="renderer.js"></script>
+  <script defer src="chart-motion.js"></script>
+  <script defer src="ranking.js"></script>
+  <script defer src="viewer.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="charts.js"></script>
+</head>
+<body id="top">
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5.6 4.6Q5.6 2.3 7.8 3.6L20.2 11Q22 12 20.2 13L7.8 20.4Q5.6 21.7 5.6 19.4Z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4.5" stroke-linecap="butt" d="M7.5 4v16M16.5 4v16"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.7 7.4M3 4v7h7"/></symbol>
+  <symbol id="zoom" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+  <symbol id="cite" viewBox="0 0 24 24"><path d="M4 11c0-4 1.5-6 5-7m5 7c0-4 1.5-6 5-7"/><rect x="4" y="11" width="6" height="7" rx="1"/><rect x="14" y="11" width="6" height="7" rx="1"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="wrap nav-inner">
+    <a class="wordmark" href="#top"><img src="assets/icons/genre.svg" width="28" height="28" alt="">GenRe</a>
+    <button class="icon-btn menu-btn" aria-controls="menu-links" aria-expanded="false" aria-label="Toggle navigation"><svg><use href="#menu"/></svg></button>
+    <nav id="menu-links" aria-label="Sections">
+      <a href="#overview">Overview</a><a href="#demo">Demo</a><a href="#method">Method</a><a href="#results">Results</a>
+      <a href="#transfer">Transfer</a><a href="#analysis">Analysis</a><a href="#robot">Real Robot</a><a href="#citation">BibTeX</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" aria-labelledby="title">
+    <h1 id="title"><span class="project-name">GenRe:</span> Towards Generalist <span class="nowrap">6-DoF</span> Grasp Quality Estimation<br> via Equivariant Heterogeneous Graph Networks</h1>
+    <p class="authors"><span>Jibao Yuan<sup>*</sup></span>, <span>Zixiang Zhao<sup>*</sup></span>, <span>Wensong Xu<sup>*</sup></span>, <span>Shaofei Chen<sup>†</sup></span></p>
+    <p class="affiliation">College of Intelligence Science and Technology, National University of Defense Technology</p>
+    <p class="notes"><sup>*</sup> Equal contribution <span>·</span> <sup>†</sup> Corresponding author</p>
+    <p class="venue">arXiv preprint <span>·</span> December 2026</p>
+    <div class="actions" aria-label="Project resources">
+      <a class="pill primary" id="paperLink" href="https://arxiv.org/abs/2612.38039" target="_blank" rel="noopener noreferrer"><img src="assets/icons/arxiv.svg" alt="">arXiv</a>
+      <a class="pill" id="codeLink" href="https://github.com/Minakanmi-Yuki/GenRe" target="_blank" rel="noopener noreferrer"><img src="assets/icons/github.svg" alt="">Code</a>
+      <a class="pill" id="modelLink" href="https://huggingface.co/jibaoyuan/GenRe-Models" target="_blank" rel="noopener noreferrer"><img src="assets/icons/hf-logo.svg" alt="">Models</a>
+      <a class="pill" id="datasetLink" href="https://huggingface.co/datasets/jibaoyuan/GenRe-Datasets" target="_blank" rel="noopener noreferrer"><img src="assets/icons/hf-logo.svg" alt="">Dataset</a>
+      <a class="pill" href="#demo"><svg class="video-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="4" fill="#d02e2e" stroke="none"/><path d="M10 8v8l6-4Z" fill="white" stroke="none"/></svg>Video</a>
+      <a class="pill" href="#citation"><svg><use href="#cite"/></svg>BibTeX</a>
+    </div>
+    <noscript>Enable JavaScript to explore the point clouds and results.</noscript>
+  </section>
+
+  <section id="overview">
+    <div class="section-head"><p class="eyebrow">01 · Overview</p><h2>Abstract</h2></div>
+    <div class="panel abstract">
+      <p>6-DoF grasping in clutter requires both pose generation and quality estimation. Modern detectors achieve strong pose generation, yet inaccurate quality estimation remains the primary bottleneck to reliable execution. While post-hoc re-ranking alleviates this bottleneck, existing methods rely on detector-specific pose distributions, which limits generalization. We develop GenRe, an efficient, scalable, and unified framework for training and benchmarking grasp quality estimation. Within GenRe, we propose GE-HGN, a lightweight, plug-and-play generalist estimator that models gripper-surface geometry with an equivariant heterogeneous graph network. On GraspNet-1Billion, it beats 18 baselines and raises average precision (AP) by +13.7/+11.1 on RealSense/Kinect. On EconomicGrasp, it adds +11.3/+11.0 to 63.3/56.2. In zero-shot transfer, it gains +14.8/+10.7 on unseen detectors, +4.6/+4.4 on GraspClutter6D, and +14.3% in real-world success.</p>
+    </div>
+    <figure id="teaser" class="panel teaser-figure" aria-label="Grasp quality estimation across detectors">
+      <div class="teaser-scenes" id="ranking">
+        <div class="teaser-head">
+          <h3>Top 12 grasps in one scene</h3>
+          <div class="teaser-tools">
+            <button id="rank-spin" class="icon-btn" aria-label="Pause rotation" title="Pause rotation"><svg><use href="#pause"/></svg></button>
+            <button id="rank-reset" class="icon-btn" aria-label="Reset all views" title="Reset all views"><svg><use href="#reset"/></svg></button>
+          </div>
+        </div>
+        <div id="pose-key" class="teaser-key" aria-label="Ground-truth outcomes"></div>
+        <div id="pose-grid" role="group" aria-label="Top 12 grasps by ranking method and detector"></div>
+      </div>
+      <div class="teaser-stats">
+        <div class="teaser-head"><h3>Mean AP across 19 detectors</h3></div>
+        <div id="ap-key" class="teaser-key" aria-label="Ranking methods"></div>
+        <div id="teaser-ap">
+          <svg role="group" aria-label="Mean average precision across 19 GraspNet-1Billion RealSense detectors at α = 0.9"></svg>
+          <div class="ap-tooltip" aria-hidden="true" hidden></div>
+        </div>
+      </div>
+      <figcaption>
+        <span>Within each column, only the ranking changes. Colors show ground-truth outcomes. FC counts grasps that achieve force closure.</span>
+        <span>On GraspNet-1Billion RealSense, the generalist closes nearly half the gap to the oracle <span class="nowrap">(α = 0.9)</span>.</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section id="demo" aria-labelledby="demo-heading">
+    <div class="section-head"><p class="eyebrow">02 · Demo</p><h2 id="demo-heading">GenRe in Video</h2></div>
+    <div class="panel video-showcase">
+      <video id="film" muted loop playsinline controls preload="none" width="1920" height="1080"
+             poster="assets/media/Demo.jpg" aria-label="GenRe robot demo on nine tabletop layouts">
+        <source src="assets/media/Demo.mp4" type="video/mp4">
+      </video>
+    </div>
+  </section>
+
+  <section id="method">
+    <div class="section-head split">
+      <div><p class="eyebrow">03 · Method</p><h2>How GenRe Works</h2></div>
+      <button class="pill" id="open-method" aria-label="Enlarge method diagram" aria-haspopup="dialog"><svg><use href="#zoom"/></svg><span>Enlarge</span></button>
+    </div>
+    <p class="lead">GenRe applies the same physical tests to grasps from different detectors and uses the resulting labels to train a shared quality estimator, GE-HGN. For each proposed grasp, GE-HGN builds a graph linking the fingers and palm to nearby points in the scene. It uses this graph to assess finger contact and collision risk. The model treats the fingers symmetrically, so swapping them leaves the score unchanged. During training, a teacher uses complete object models to help GE-HGN infer contacts hidden from the camera. At test time, GE-HGN needs only the proposed grasp and the observed point cloud. GenRe combines its score with the detector’s confidence to rank the original grasps.</p>
+    <figure class="panel architecture">
+      <button class="enlarge" aria-label="Enlarge method diagram" aria-haspopup="dialog">
+        <img src="assets/figures/method.png" width="3000" height="1223" loading="lazy" alt="The GenRe training and inference pipeline and GE-HGN architecture with surface nodes, gripper parts, symmetric readout and a training-only amodal teacher.">
+      </button>
+    </figure>
+  </section>
+
+  <section id="results" class="research">
+    <div class="result-head">
+      <p class="eyebrow">04 · GraspNet-1Billion</p>
+      <p class="pair-key"><span>RealSense</span><span>Kinect</span></p>
+    </div>
+    <h2>How Well Does GE-HGN Rank Grasps?</h2>
+    <p class="lead">Among the learned estimators, GE-HGN achieves the highest average precision and scores grasps fastest on both cameras.</p>
+    <div id="estimators" class="table-wrap"></div>
+    <div class="paired benchmark-pair">
+      <article id="detectors">
+        <h3>Gains by Detector</h3>
+        <p>Re-ranking helps most when a detector proposes good grasps but gives them low confidence scores.</p>
+        <div id="detector-gains" class="table-wrap"></div>
+      </article>
+      <article id="speed">
+        <h3>Training and Evaluation Time</h3>
+        <p>GenRe shares each point cloud across detectors during training and checks grasps in parallel during evaluation.</p>
+        <div id="runtime"></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="transfer" class="research">
+    <div class="result-head">
+      <p class="eyebrow">05 · Zero-shot transfer</p>
+      <p class="pair-key"><span>RealSense</span><span>Kinect</span></p>
+    </div>
+    <h2>Can GE-HGN Rank Grasps from Unseen Detectors?</h2>
+    <p class="lead">On every unseen detector, the generalist outperforms a specialist trained on that detector alone. Both use the same architecture.</p>
+    <div id="unseen" class="table-wrap"></div>
+    <div class="paired transfer-pair">
+      <article id="clutter">
+        <h3>Grasping in New Workspaces</h3>
+        <p>Trained on GraspNet-1Billion, GE-HGN improves rankings on GraspClutter6D without fine-tuning, even inside bins and on shelves.</p>
+        <div id="cross-dataset" class="table-wrap"></div>
+      </article>
+      <article id="pool">
+        <h3>Training with More Detectors</h3>
+        <p>GE-HGN learns from a wider variety of grasps as we add detectors. The first few additions bring the largest gains.</p>
+        <div id="source-pool"></div>
+      </article>
+    </div>
+    <article id="sensors" class="inline-comparison">
+      <div><h3>Switching Depth Cameras</h3>
+        <p>GE-HGN trained on RealSense improves grasp rankings on Kinect, and the same holds in reverse.</p>
+      </div>
+      <div id="cross-camera" class="table-wrap"></div>
+    </article>
+  </section>
+
+  <section id="analysis" class="research">
+    <div class="result-head">
+      <p class="eyebrow">06 · Analysis</p>
+      <p class="single-key">GraspNet-1Billion · RealSense</p>
+    </div>
+    <h2>Which Grasps Move Up in the Ranking?</h2>
+    <p class="lead">After re-ranking, more top grasps achieve force closure (FC) with little friction, and fewer collide with nearby surfaces.</p>
+    <div id="cases" class="behavior">
+      <div id="outcome-key" class="legend"></div>
+      <div class="comparison">
+        <figure class="examples">
+          <figcaption>Top 12 grasps per scene</figcaption>
+          <div id="rollouts"></div>
+        </figure>
+        <figure class="distribution">
+          <figcaption>Outcomes among the top 50 grasps (%)</figcaption>
+          <div id="outcomes"></div>
+        </figure>
+      </div>
+    </div>
+    <div class="paired ablations">
+      <article id="symmetry">
+        <h3>Surface Geometry and Gripper Symmetry</h3>
+        <p>Accuracy drops most when neighboring points stop sharing information. Without symmetry, swapping the fingers can change a grasp’s rank.</p>
+        <div id="ablation" class="table-wrap"></div>
+      </article>
+      <article id="neighbors">
+        <h3>Graph Layers and Neighboring Points</h3>
+        <p>Adding layers improves accuracy slightly. Connecting each point to too many neighbors slows down scoring with little added benefit.</p>
+        <div id="graph" class="table-wrap"></div>
+      </article>
+      <p class="pair-key"><span>RealSense</span><span>Kinect</span></p>
+    </div>
+    <article id="noise">
+      <h3>Detector Confidence and Depth Quality</h3>
+      <p>GE-HGN ranks grasps well even without detector confidence. Large depth errors hurt accuracy more than missing points.</p>
+      <div id="stress"></div>
+    </article>
+  </section>
+
+  <section id="robot" class="research">
+    <div class="result-head">
+      <p class="eyebrow">07 · Real robot</p>
+      <p class="pair-key"><span>Grasp success (%)</span><span>Scene completion (%)</span></p>
+    </div>
+    <h2>Does Re-ranking Improve Real-Robot Grasping?</h2>
+    <p class="lead">With GE-HGN, the robot succeeds on more picks and leaves fewer objects on the table, even with a detector held out during training.</p>
+    <div id="clearing" class="table-wrap"></div>
+    <article id="failures">
+      <div class="result-head">
+        <h3>Why Grasps Fail</h3>
+        <span class="grasp-key"><svg aria-hidden="true" viewBox="0 0 22 20"><path d="M11 1v6M2 18V7h18v11"/></svg>Selected grasp</span>
+      </div>
+      <div class="failure-views" role="group" aria-label="Six GE-HGN failures. Each point cloud shows the scene before the grasp.">
+        <figure class="empty-grasps">
+          <canvas data-object="cup" aria-label="Cup rim, empty grasp"></canvas>
+          <canvas data-object="tin" aria-label="Tin, empty grasp"></canvas>
+          <canvas data-object="starfruit" aria-label="Star fruit, empty grasp"></canvas>
+          <canvas data-object="plush" aria-label="Plush toy, empty grasp"></canvas>
+          <figcaption>Empty grasps</figcaption>
+        </figure>
+        <figure>
+          <canvas data-object="corn" aria-label="Corn, slipped during lift"></canvas>
+          <figcaption>Slip during lift</figcaption>
+        </figure>
+        <figure>
+          <canvas data-object="strawberry" aria-label="Strawberry, dropped during transport"></canvas>
+          <figcaption>Drop in transit</figcaption>
+        </figure>
+      </div>
+      <div class="failure-summary">
+        <p>Seven of GE-HGN’s nine failures were empty grasps, including the four shown here. On thin rims and small objects, gaps in the point cloud can hide whether both fingers will make contact. The corn slipped during the lift, and the strawberry fell on the way to the bin. Shape alone cannot tell us whether friction will hold these tapered objects in place.</p>
+        <div id="failure-counts" class="table-wrap"></div>
+      </div>
+    </article>
+  </section>
+
+  <section id="citation">
+    <div class="section-head split">
+      <div><p class="eyebrow">08 · Citation</p><h2>BibTeX</h2></div>
+      <button id="copy-citation" class="pill"><svg><use href="#copy"/></svg><span aria-live="polite">Copy BibTeX</span></button>
+    </div>
+    <pre class="panel"><code id="bibtex">@article{yuan2026genre,
+  title   = {Towards Generalist 6-DoF Grasp Quality Estimation via Equivariant Heterogeneous Graph Networks},
+  author  = {Yuan, Jibao and Zhao, Zixiang and Xu, Wensong and Chen, Shaofei},
+  journal = {arXiv preprint arXiv:2612.38039},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2612.38039}
+}</code></pre>
+  </section>
+</main>
+<footer class="wrap">
+  <a class="wordmark" href="#top"><img src="assets/icons/genre.svg" alt="" width="24" height="24">GenRe</a>
+  <p>National University of Defense Technology</p>
+  <a class="back" href="#top">Back to top <svg><use href="#up"/></svg></a>
+</footer>
+<dialog id="lightbox" aria-label="Method diagram">
+  <div class="dialog-bar"><strong>GenRe and GE-HGN</strong><button class="pill" id="magnify">Zoom in</button><button class="icon-btn" aria-label="Close diagram" data-close><svg><use href="#x"/></svg></button></div>
+  <div class="zoom-area"><img src="assets/figures/method.png" alt="GenRe and GE-HGN architectural diagram"></div>
+</dialog>
+</body>
+</html>
