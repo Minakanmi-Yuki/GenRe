@@ -19,6 +19,11 @@
   <a href="#citation"><img src="assets/badges/cite-bibtex.svg" alt="Citation" height="20"></a>
 </p>
 
+<p>
+  <a href="https://youtu.be/QcWJ5ZNSZ2c"><strong>Paper talk</strong> (YouTube, 11:49)</a> &nbsp;·&nbsp;
+  <a href="https://huggingface.co/jibaoyuan/GenRe-Models/resolve/main/media/GenRe-Demo.mp4"><strong>Robot demo</strong> (MP4, 3:19)</a>
+</p>
+
 <img src="assets/overview.png" alt="Overview of the GenRe framework and GE-HGN architecture" width="82%">
 
 <p><em>Overview of the <strong>GenRe</strong> unified benchmark framework and the <strong>GE-HGN</strong> equivariant grasp quality estimator.</em></p>
