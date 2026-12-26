@@ -1,0 +1,23 @@
+name: rngnet
+display_name: RNGNet (CoRL 2024)
+tier: 0
+cameras: [realsense, kinect]
+datasets: [graspnet1b, graspclutter6d]
+default_alpha: 0.9
+conda_env: genre
+repo_url: https://github.com/THU-VCLab/RNGNet.git
+repo_dir: RNGNet
+setup:
+  inplace_extensions:
+    - .
+checkpoints:
+  realsense:
+    path: rngnet/realsense.pth
+  kinect:
+    path: rngnet/kinect.pth
+infer_defaults:
+  center_num: 48
+  local_k: 10
+  collision_thresh: 0.0
+  voxel_size: 0.01
+status_note: "Tier 0 baseline (GraspNet-1B train RS+KN)"

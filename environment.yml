@@ -1,0 +1,13 @@
+# Hardware-agnostic base Conda environment for GenRe.
+# Install PyTorch, GenRe, grasp-nms, autolab_core, and graspnetAPI via
+# `bash scripts/setup_env.sh` or the manual instructions in README.md.
+name: genre
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip>=23.1
+  - git
+  - cython>=3.0
+  - setuptools>=68
+  - wheel

@@ -1,0 +1,30 @@
+name: eg
+display_name: EconomicGrasp (ECCV 2024)
+tier: 0
+cameras: [realsense, kinect]
+datasets: [graspnet1b, graspclutter6d]
+default_alpha: 0.9
+conda_env: genre
+repo_url: https://github.com/iSEE-Laboratory/EconomicGrasp.git
+repo_dir: EconomicGrasp
+setup:
+  inplace_extensions:
+    - libs/pointnet2
+    - libs/knn
+checkpoints:
+  realsense:
+    path: eg/checkpoint-rs.tar
+  kinect:
+    path: eg/checkpoint-kn.tar
+infer_defaults:
+  num_point: 20000
+  num_view: 300
+  num_angle: 12
+  num_depth: 4
+  m_point: 1024
+  grasp_max_width: 0.1
+  graspness_threshold: 0.1
+  batch_size: 16
+  collision_thresh: 0.0
+  voxel_size: 0.005
+status_note: "Tier 0 baseline (GraspNet-1B train RS+KN)"

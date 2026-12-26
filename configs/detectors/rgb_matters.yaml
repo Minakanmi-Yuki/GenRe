@@ -1,0 +1,41 @@
+name: rgb_matters
+display_name: RGB Matters (ICRA 2021)
+tier: 1
+cameras: [realsense, kinect]
+datasets: [graspnet1b, graspclutter6d]
+default_alpha: 0.9
+conda_env: genre
+repo_url: https://github.com/GouMinghao/rgb_matters.git
+repo_dir: rgb_matters
+setup: {}
+checkpoints:
+  realsense:
+    path: rgb_matters/rs_norm_56400.pth
+    gdrive_id: 1H4JF3saXgbP5FfYlaXctbsF-6onx_MUz
+  kinect:
+    path: rgb_matters/kn_norm_63200.pth
+    gdrive_id: 1kohpnrh_oSmIgx4Yt2A63Nu8nGOAzCjX
+infer_defaults:
+  num_layers: 50
+  use_normal: true
+  normal_only: false
+  batch_size: 32
+  top_in_grid: 10
+  top_in_map: 10000
+  top_sample: 600
+  topK: 200
+  approach_dist: 0.05
+  collision_thresh: 0.001
+  empty_thresh: 0.05
+  nms_t: 0.03
+  nms_r: 30.0
+  width_list: [0.04, 0.06, 0.08, 0.1]
+  delta_depth_list: [-0.02, -0.01, 0.0, 0.01, 0.02]
+  depth_axis: approach
+  score_dd_weight: -1.0
+  cd_chunk_size: 2048
+  inpainting: true
+  normal_stride: 3
+  normal_knn: 17
+  normal_workers: 20
+status_note: "Tier 1 (GraspNet-1B train RS+KN, online Open3D KNN normals + approach-axis analytic search)"

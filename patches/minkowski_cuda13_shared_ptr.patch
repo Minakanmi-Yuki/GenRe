@@ -1,0 +1,13 @@
+diff --git a/src/3rdparty/concurrent_unordered_map.cuh b/src/3rdparty/concurrent_unordered_map.cuh
+index f582624..0823ab1 100644
+--- a/src/3rdparty/concurrent_unordered_map.cuh
++++ b/src/3rdparty/concurrent_unordered_map.cuh
+@@ -202,7 +202,7 @@ class concurrent_unordered_map {
+     // due to compiler bug: https://github.com/rapidsai/cudf/pull/5692
+     auto deleter = [stream](Self* p) { (*p).destroy(stream); };
+ 
+-    return std::unique_ptr<Self, std::function<void(Self*)>>{
++    return std::shared_ptr<Self>{
+       new Self(capacity, unused_element, unused_key, hash_function, equal, allocator, stream),
+       deleter};
+   }

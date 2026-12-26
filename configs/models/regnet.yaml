@@ -1,0 +1,14 @@
+name: regnet
+scorer: regnet
+display_name: REGNet Stage-3 Gripper-Region Score Evaluation Network (ICRA 2021)
+paradigm: local_gripper
+venue: ICRA 2021
+official_repo: https://github.com/Biran98/REGNet_for_3D_Grasping
+mode: trainable
+params:
+  max_scene_points: 2048
+  voxel_size: 0.004
+  group_radius: 0.06
+  group_num: 128
+  gripper_num: 64
+  dropout: 0.1

@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use GenRe or GE-HGN, please cite the accompanying paper."
+type: software
+title: "Towards Generalist 6-DoF Grasp Quality Estimation via Equivariant Heterogeneous Graph Networks"
+abstract: "GenRe is a multi-detector 6-DoF grasp quality estimation benchmark and framework featuring GE-HGN and 18 baseline scorers."
+license: "LicenseRef-MITNC-1.0"
+repository-code: "https://github.com/Minakanmi-Yuki/GenRe"
+url: "https://arxiv.org/abs/2612.38039"
+authors:
+  - family-names: "Yuan"
+    given-names: "Jibao"
+  - family-names: "Zhao"
+    given-names: "Zixiang"
+  - family-names: "Xu"
+    given-names: "Wensong"
+  - family-names: "Chen"
+    given-names: "Shaofei"
+preferred-citation:
+  type: article
+  title: "Towards Generalist 6-DoF Grasp Quality Estimation via Equivariant Heterogeneous Graph Networks"
+  authors:
+    - family-names: "Yuan"
+      given-names: "Jibao"
+    - family-names: "Zhao"
+      given-names: "Zixiang"
+    - family-names: "Xu"
+      given-names: "Wensong"
+    - family-names: "Chen"
+      given-names: "Shaofei"
+  journal: "arXiv preprint arXiv:2612.38039"
+  year: 2026
+  url: "https://arxiv.org/abs/2612.38039"

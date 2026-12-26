@@ -1,0 +1,62 @@
+name: realsense_generalist
+description: >
+  All-detector Generalist Scorer protocol on RealSense: train jointly on all 19
+  RealSense detectors across all 100 training scenes (0000-0099, 25,600 frames,
+  no held-out validation split) using a deterministic zero-duplicate cyclic ring
+  stream (1,024 candidates/frame x 2 frames/step = 2,048 candidates/step), and
+  evaluate across 10 fusion weights alpha in {0.1, ..., 1.0} on all 19 detectors.
+camera: realsense
+train_dataset: graspnet1b
+eval_dataset: graspnet1b
+train_detectors:
+  - gn
+  - sbg
+  - eg
+  - hggd
+  - rngnet
+  - finegrasp
+  - gsnet
+  - fgc
+  - rgb_matters
+  - zerograsp
+  - gpg
+  - contact_graspnet
+  - 6dof_graspnet
+  - se3_dif
+  - graspgen
+  - edge_grasp
+  - vn_edge_grasp
+  - vgn
+  - giga
+unseen_eval_detectors: []
+train_scenes: ["0-99"]
+eval_alphas: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+training:
+  epochs: 80
+  frames_per_step: 2
+  grad_accum_steps: 1
+  candidates_per_frame: 1024
+  max_candidates_per_detector: null
+  sampling: cyclic
+  c2_augment: true
+  preload_shards: auto
+  lr: 0.0003
+  min_lr: 0.000003
+  warmup_epochs: 1
+  weight_decay: 0.0001
+  grad_clip_norm: 1.0
+  amp: auto
+  num_workers: auto
+  save_every_epochs: 5
+  seed: 42
+criterion:
+  loss_type: hybrid
+  mu_mode: auto
+  tau_mu: 1.2
+  group_balanced: true
+  detector_balanced: true
+  cross_detector_rank: true
+  hybrid_rank_weight: 0.5
+  lambda_collision: 0.2
+  lambda_empty: 0.2
+  lambda_obj_id: 0.0

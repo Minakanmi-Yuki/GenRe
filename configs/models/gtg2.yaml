@@ -1,0 +1,19 @@
+name: gtg2
+scorer: gtg2
+display_name: Grasp the Graph 2.0 Dual-Box MaxSAGE Scorer
+paradigm: graph_context
+venue: arXiv 2025
+official_repo: https://github.com/Ali-Rashidi/GtG2
+mode: trainable
+params:
+  num_layers: 3
+  knn_k: 5
+  ensemble_size: 1
+  c2_augment: false
+  gripper_depth: 0.06
+  gripper_height: 0.03
+  bound_size: 0.03
+  max_inner: 70
+  max_outer: 70
+  voxel_size: 0.005
+  dropout: 0.1

@@ -1,0 +1,28 @@
+name: se3_dif
+display_name: SE(3)-DiffusionFields (ICRA 2023)
+tier: 2
+cameras: [realsense, kinect]
+datasets: [graspnet1b, graspclutter6d]
+default_alpha: 0.9
+conda_env: genre
+runner: genre/detectors/adapters/se3_dif_runner.py
+repo_url: https://github.com/TheCamusean/grasp_diffusion.git
+repo_dir: grasp_diffusion
+setup: {}
+checkpoints:
+  shared:
+    path: se3_dif/partial_grasp_dif/model.pth
+infer_defaults:
+  scale_factor: 8.0
+  num_obj_points: 512
+  grasps_per_obj: 36
+  T: 70
+  T_fit: 50
+  obj_batch_size: 32
+  tip_offset_m: 0.105
+  grasp_depth: 0.02
+  default_width: 0.075
+  max_grasps: 256
+  collision_thresh: 0.01
+  voxel_size_cd: 0.01
+status_note: "Tier 2 (SE(3) energy-based diffusion + VNN-PointNet, batched Langevin dynamics, RS+KN)"

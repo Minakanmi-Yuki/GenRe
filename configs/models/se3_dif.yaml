@@ -1,0 +1,15 @@
+name: se3_dif
+scorer: se3_dif
+display_name: SE(3)-DiffusionFields Negative Energy Scorer (ICRA 2023)
+paradigm: energy_diffusion_equivariant
+venue: ICRA 2023
+official_repo: https://github.com/TheCamusean/grasp_diffusion
+mode: trainable
+checkpoint: se3_dif/partial_grasp_dif/model.pth
+default_lr: 0.0001
+params:
+  scale_factor: 8.0
+  num_obj_points: 512
+  tip_offset_m: 0.105
+  t_eps: 0.001
+  batch_size: 256

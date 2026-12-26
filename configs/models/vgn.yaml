@@ -1,0 +1,14 @@
+name: vgn
+scorer: vgn
+display_name: Volumetric Grasping Network 3D-CNN TSDF Scorer (CoRL 2020)
+paradigm: implicit_neural_field
+venue: CoRL 2020
+official_repo: https://github.com/ethz-asl/vgn
+mode: trainable
+params:
+  tsdf_size: 0.30
+  resolution: 40
+  table_height: 0.05
+  align_camera_phi_deg: -90.0
+  tip_offset_m: 0.045
+  dropout: 0.1

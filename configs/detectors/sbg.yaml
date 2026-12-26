@@ -1,0 +1,22 @@
+name: sbg
+display_name: Scale-Balanced-Grasp (CoRL 2022)
+tier: 0
+cameras: [realsense]
+datasets: [graspnet1b, graspclutter6d]
+default_alpha: 0.9
+conda_env: genre
+repo_url: https://github.com/mahaoxiang822/Scale-Balanced-Grasp.git
+repo_dir: Scale-Balanced-Grasp
+setup:
+  inplace_extensions:
+    - pointnet2
+checkpoints:
+  realsense:
+    path: sbg/checkpoint-rs.tar
+infer_defaults:
+  num_point: 20000
+  num_view: 300
+  batch_size: 16
+  collision_thresh: 0.01
+  voxel_size: 0.01
+status_note: "Tier 0 baseline (GraspNet-1B train RS)"

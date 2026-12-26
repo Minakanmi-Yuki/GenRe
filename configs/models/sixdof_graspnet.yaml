@@ -1,0 +1,15 @@
+name: sixdof_graspnet
+scorer: sixdof_graspnet
+display_name: 6-DoF GraspNet PointNet++ Evaluator (ICCV 2019)
+paradigm: local_object_gripper
+venue: ICCV 2019
+official_repo: https://github.com/jsll/pytorch_6dof-graspnet
+mode: trainable
+checkpoint: 6dof_graspnet/evaluator_pretrained/latest_net.pth
+params:
+  model_scale: 1
+  pointnet_radius: 0.02
+  pointnet_nclusters: 128
+  num_obj_points: 1024
+  tip_offset_m: 0.10527
+  batch_size: 128

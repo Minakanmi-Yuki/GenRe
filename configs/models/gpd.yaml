@@ -1,0 +1,12 @@
+name: gpd
+scorer: gpd
+display_name: GPD 15-Channel 3-View Orthographic CNN Evaluator (IJRR 2017)
+paradigm: local_projection
+venue: IJRR 2017
+official_repo: https://github.com/atenpas/gpd
+mode: trainable
+params:
+  grid_size: 60
+  voxel_size: 0.003
+  dropout: 0.1
+  batch_size: 128

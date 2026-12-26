@@ -1,0 +1,12 @@
+name: pointnetgpd
+scorer: pointnetgpd
+display_name: PointNetGPD Closing-Region Evaluator (ICRA 2019)
+paradigm: local_point_cloud
+venue: ICRA 2019
+official_repo: https://github.com/lianghongzhuo/PointNetGPD
+mode: trainable
+params:
+  num_points: 500
+  ordinal_bins: 1
+  dropout: 0.1
+  batch_size: 256

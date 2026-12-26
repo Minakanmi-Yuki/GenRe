@@ -1,0 +1,17 @@
+name: neugraspnet
+scorer: neugraspnet
+display_name: NeuGraspNet Tri-Plane Neural Surface + DGCNN Evaluator (RSS 2023)
+paradigm: implicit_neural_field
+venue: RSS 2023
+official_repo: https://github.com/pearl-robot-lab/neugraspnet
+mode: trainable
+params:
+  point_network: dgcnn
+  local_points: 64
+  n_knn: 16
+  tsdf_size: 0.30
+  resolution: 40
+  table_height: 0.05
+  align_camera_phi_deg: -90.0
+  tip_offset_m: 0.045
+  dropout: 0.1

@@ -1,0 +1,30 @@
+name: gsnet
+display_name: GSNet (ICCV 2021)
+tier: 1
+cameras: [realsense, kinect]
+datasets: [graspnet1b, graspclutter6d]
+default_alpha: 0.9
+conda_env: genre-mink
+repo_url: https://github.com/graspnet/graspness_unofficial.git
+repo_dir: graspness_unofficial
+setup:
+  patches:
+    - knn_pytorch_cuda13.patch
+  inplace_extensions:
+    - pointnet2
+    - knn
+checkpoints:
+  realsense:
+    path: gsnet/checkpoint_rs.tar
+    gdrive_id: 1RfdpEM2y0x98rV28d7B2Dg8LLFKnBkfL
+  kinect:
+    path: gsnet/checkpoint_kn.tar
+    gdrive_id: 10o5fc8LQsbI8H0pIC2RTJMNapW9eczqF
+infer_defaults:
+  seed_feat_dim: 512
+  num_point: 15000
+  voxel_size: 0.005
+  batch_size: 16
+  collision_thresh: 0.01
+  voxel_size_cd: 0.01
+status_note: "Tier 1 (GraspNet-1B train RS+KN, MinkUNet14D + Graspness)"

@@ -1,0 +1,25 @@
+name: contact_graspnet
+display_name: Contact-GraspNet (ICRA 2021, Official NVIDIA Acronym Zero-Shot)
+tier: 2
+cameras: [realsense, kinect]
+datasets: [graspnet1b, graspclutter6d]
+default_alpha: 0.9
+conda_env: genre
+repo_url: https://github.com/elchun/contact_graspnet_pytorch.git
+repo_dir: contact_graspnet_pytorch
+setup: {}
+checkpoints:
+  shared:
+    path: contact_graspnet/official_nvidia_sigma0025.pt
+infer_defaults:
+  batch_size: 8
+  raw_num_points: 20000
+  workspace_outlier: 0.05
+  filter_foreground_dist: 0.005
+  width_pad_m: 0.02
+  tip_offset_m: 0.04
+  depth: 0.02
+  max_width: 0.1
+  collision_thresh: 0.01
+  voxel_size_cd: 0.01
+status_note: "Tier 2 (NVIDIA TF sigma_0025 -> PyTorch, zero-shot Acronym -> GraspNet)"

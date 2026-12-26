@@ -1,0 +1,14 @@
+name: edge_grasp
+scorer: edge_grasp
+display_name: EdgeGraspNet Contact-Edge GNN Evaluator (ICRA 2023)
+paradigm: graph_context
+venue: ICRA 2023
+official_repo: https://github.com/HaojHuang/Edge-Grasp-Network
+mode: trainable
+checkpoint: edge_grasp
+default_lr: 0.0001
+params:
+  ckpt_step: 180
+  voxel_size: 0.0045
+  ball_radius: 0.05
+  max_neighbors: 128

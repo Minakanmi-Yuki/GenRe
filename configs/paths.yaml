@@ -1,0 +1,16 @@
+# Explicit asset paths for GenRe (relative paths resolve against the repository root).
+# Override any field via environment variables (GENRE_ASSETS_ROOT, GENRE_GRASPNET_ROOT,
+# GENRE_GRASPCLUTTER6D_ROOT, GENRE_CHECKPOINTS_DIR, GENRE_SDF_CACHE_DIR,
+# GENRE_CANDIDATES_DIR, GENRE_LABELS_DIR, GENRE_EVAL_CACHE_DIR,
+# GENRE_GC6D_CANDIDATES_DIR, GENRE_GC6D_SDF_CACHE_DIR) or CLI flags.
+# `candidates_dir`, `labels_dir`, and `sdf_cache_dir` apply to `graspnet1b`;
+# secondary datasets such as `graspclutter6d` default to `${assets_root}/<dataset>/`.
+
+assets_root: data/genre-assets
+graspnet_root: ${assets_root}/graspnet
+graspclutter6d_root: ${assets_root}/graspclutter6d
+checkpoints_dir: ${assets_root}/checkpoints
+sdf_cache_dir: ${assets_root}/sdf_cache
+candidates_dir: ${assets_root}/candidates
+labels_dir: ${assets_root}/labels
+eval_cache_dir: ${assets_root}/eval_cache

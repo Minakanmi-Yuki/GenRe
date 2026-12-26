@@ -1,0 +1,14 @@
+name: graspgen
+scorer: graspgen
+display_name: NVIDIA GraspGen / GraspGenX PTv3 Discriminator (ICRA 2026)
+paradigm: foundation_discriminator
+venue: ICRA 2026
+official_repo: https://github.com/NVlabs/GraspGenX
+mode: trainable
+checkpoint: graspgenx/release/dis
+default_lr: 0.0001
+params:
+  gripper_name: franka_panda
+  num_obj_points: 3500
+  tip_offset_m: 0.125
+  batch_size: 256

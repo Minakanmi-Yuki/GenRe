@@ -1,0 +1,15 @@
+name: mscq_opnet
+scorer: mscq_opnet
+display_name: Scale-Balanced-Grasp Multi-Scale Cylinder Grouping + OperationNet (CoRL 2022)
+paradigm: local_gripper
+venue: CoRL 2022
+official_repo: https://github.com/mahaoxiang822/Scale-Balanced-Grasp
+mode: trainable
+params:
+  cylinder_radius: 0.08
+  hmin: -0.02
+  hmax_list: [0.01, 0.02, 0.03, 0.04]
+  nsample: 64
+  max_scene_points: 4096
+  voxel_size: 0.003
+  dropout: 0.1

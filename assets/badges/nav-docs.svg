@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="70" height="22" viewBox="0 0 70 22" role="img" aria-label="Docs">
+  <title>Docs</title>
+  <clipPath id="r"><rect width="70" height="22" rx="4"/></clipPath>
+  <g clip-path="url(#r)">
+    <rect width="25" height="22" fill="#24292f"/>
+    <rect x="25" width="45" height="22" fill="#374151"/>
+  </g>
+  <g transform="translate(6.2 4.8) scale(0.52)" fill="none" stroke="#a78bfa" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v17H4.5A2.5 2.5 0 0 0 2 22V5.5Z"/>
+    <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v17h6.5a2.5 2.5 0 0 1 2.5 2V5.5Z"/>
+  </g>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11">
+    <text x="47.5" y="14.8" text-anchor="middle" fill="#f9fafb" font-weight="600">Docs</text>
+  </g>
+</svg>

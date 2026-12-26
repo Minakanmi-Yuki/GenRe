@@ -1,0 +1,14 @@
+name: grare
+scorer: grare
+display_name: GraRe Pure-Geometry Rescorer (ShellAttn + Pose-FiLM + TierTransformer)
+paradigm: multi_shell_film_transformer
+venue: Ours (Pure-Geometry Adaptation)
+mode: trainable
+params:
+  hidden_dim: 128
+  local_points: 256
+  local_radius: 0.04
+  use_object_tier: false
+  object_points: 512
+  dropout: 0.1
+  batch_size: 256

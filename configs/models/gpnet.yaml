@@ -1,0 +1,12 @@
+name: gpnet
+scorer: gpnet
+display_name: GPNet Dual-Branch Antipodal & Grasp Pose Classifier (2020)
+paradigm: graph_context
+venue: arXiv 2020
+official_repo: https://github.com/Gorilla-Lab-SCUT/GPNet
+mode: trainable
+params:
+  local_point_num: 50
+  max_scene_points: 2048
+  voxel_size: 0.004
+  dropout: 0.1

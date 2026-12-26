@@ -1,0 +1,16 @@
+name: l2g
+scorer: l2g
+display_name: L2G DeCo GraphConv + GraspClassifier Scorer (ECCV 2022)
+paradigm: graph_context
+venue: ECCV 2022
+official_repo: https://github.com/antoalli/L2G
+mode: trainable
+default_lr: 0.0001
+params:
+  feat_extractor: deco
+  use_deco_pretext: false
+  num_obj_points: 512
+  neigh_size: 50
+  use_all_grasp_info: true
+  feat_aggregator: w_avg
+  dropout: 0.1

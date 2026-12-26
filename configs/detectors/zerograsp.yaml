@@ -1,0 +1,30 @@
+name: zerograsp
+display_name: ZeroGrasp (CVPR 2025)
+tier: 2
+cameras: [realsense, kinect]
+datasets: [graspnet1b, graspclutter6d]
+default_alpha: 0.9
+conda_env: genre
+runner: genre/detectors/adapters/zerograsp_runner.py
+repo_url: https://github.com/sh8/ZeroGrasp.git
+repo_dir: ZeroGrasp
+setup: {}
+checkpoints:
+  shared:
+    path: zerograsp/zerograsp_ckpt.ckpt
+infer_defaults:
+  img_height: 720
+  img_width: 1280
+  rgb_height: 480
+  rgb_width: 640
+  pts_stride: 2
+  score_mode: validity_times_quality
+  pre_col_topk: 2999
+  use_collision_detection: true
+  use_table_collision: true
+  cd_voxel_size: 0.005
+  cd_empty_thresh: 3
+  nms_translation: 0.01
+  nms_rotation_deg: 15.0
+  max_grasps: 512
+status_note: "Tier 2 (Octree MAE 3D completion + grasp head, CUDA 13 ofe/dwconv + SDPA shim, RS+KN)"

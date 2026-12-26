@@ -1,0 +1,12 @@
+name: generalizing_grasp
+scorer: generalizing_grasp
+display_name: Generalizing-Grasp Domain-Prior GraspScoreNet (CVPR 2024)
+paradigm: local_gripper
+venue: CVPR 2024
+official_repo: https://github.com/mahaoxiang822/Generalizing-Grasp
+mode: trainable
+params:
+  num_obj_points: 512
+  npoint_sa1: 256
+  npoint_sa2: 64
+  dropout: 0.1

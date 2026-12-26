@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-test-wheel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install system libraries for Open3D, grasp-nms, and 7-Zip
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            g++ libegl1 libgl1 libglib2.0-0 libgomp1 libx11-6 p7zip-full
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install CPU PyTorch and full GenRe runtime via setup_env.sh
+        run: |
+          python -m pip install --upgrade pip
+          bash scripts/setup_env.sh --skip-conda-create --cuda cpu
+
+      - name: Ruff format & lint
+        run: |
+          ruff format --check .
+          ruff check .
+
+      - name: CPU unit & integration tests
+        run: pytest -q
+
+      - name: Non-editable wheel install & outside-repo CLI smoke
+        run: |
+          pip install --no-build-isolation --no-deps --force-reinstall .
+          python -c "import subprocess; subprocess.run(['genre', '--help'], cwd='/tmp', check=True); subprocess.run(['genre', 'check', '--device', 'cpu', '--detectors', '--json'], cwd='/tmp', check=True)"

@@ -1,0 +1,27 @@
+name: gpg
+display_name: GPG Antipodal Sampler (ISRR 2017)
+tier: 2
+cameras: [realsense, kinect]
+datasets: [graspnet1b, graspclutter6d]
+default_alpha: 0.9
+conda_env: genre
+repo_url: ""
+repo_dir: ""
+setup: {}
+checkpoints: {}
+infer_defaults:
+  num_seeds: 1024
+  num_angles: 8
+  normal_radius: 0.02
+  antipodal_cos_thresh: 0.35
+  min_width: 0.015
+  max_width: 0.095
+  width_pad: 0.014
+  voxel_size: 0.004
+  voxel_size_cd: 0.008
+  collision_thresh: 0.01
+  nms_t: 0.015
+  nms_r: 20.0
+  max_grasps: 350
+  score_mode: constant
+status_note: "Tier 2 (Pure geometric Darboux antipodal analytic sampler, confidence-free score=0.5, RS+KN)"

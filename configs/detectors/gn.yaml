@@ -1,0 +1,25 @@
+name: gn
+display_name: GraspNet-Baseline (CVPR 2020)
+tier: 0
+cameras: [realsense, kinect]
+datasets: [graspnet1b, graspclutter6d]
+default_alpha: 0.9
+conda_env: genre
+repo_url: https://github.com/graspnet/graspnet-baseline.git
+repo_dir: graspnet-baseline
+setup:
+  inplace_extensions:
+    - pointnet2
+    - knn
+checkpoints:
+  realsense:
+    path: gn/checkpoint-rs.tar
+  kinect:
+    path: gn/checkpoint-kn.tar
+infer_defaults:
+  num_point: 20000
+  num_view: 300
+  batch_size: 16
+  collision_thresh: 0.01
+  voxel_size: 0.01
+status_note: "Tier 0 baseline (GraspNet-1B train RS+KN)"

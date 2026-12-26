@@ -1,0 +1,25 @@
+name: gehgn
+scorer: gehgn
+display_name: GE-HGN
+paradigm: graph_context
+venue: Ours
+mode: trainable
+params:
+  width: 104
+  head_hidden: 112
+  num_layers: 3
+  knn_k: 8
+  use_antipodal: true
+  k_opp: 4
+  privileged_mode: amodal_cad
+  amodal_teacher_weight: 1.0
+  amodal_jaw_weight: 0.2
+  amodal_phys_weight: 0.1
+  c2_augment: false
+  gripper_depth: 0.06
+  gripper_height: 0.03
+  bound_size: 0.03
+  max_inner: 70
+  max_outer: 70
+  voxel_size: 0.005
+  dropout: 0.1

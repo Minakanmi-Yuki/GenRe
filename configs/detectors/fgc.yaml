@@ -1,0 +1,26 @@
+name: fgc
+display_name: FGC-GraspNet (ICRA 2022)
+tier: 1
+cameras: [realsense]
+datasets: [graspnet1b, graspclutter6d]
+default_alpha: 0.9
+conda_env: genre
+repo_url: https://github.com/luyh20/FGC-GraspNet.git
+repo_dir: FGC-GraspNet
+setup:
+  patches:
+    - knn_pytorch_cuda13.patch
+  inplace_extensions:
+    - pointnet2
+    - knn
+checkpoints:
+  realsense:
+    path: fgc/checkpoint_rs.tar
+    gdrive_id: 1Y-CWHr_eZDoZm3XJocrUJq1SA5tfrONX
+infer_defaults:
+  num_point: 20000
+  num_view: 300
+  batch_size: 16
+  collision_thresh: 0.01
+  voxel_size: 0.01
+status_note: "Tier 1 (GraspNet-1B train RS, hybrid physical score supervision)"

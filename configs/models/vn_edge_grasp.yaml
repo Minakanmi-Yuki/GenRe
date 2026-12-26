@@ -1,0 +1,14 @@
+name: vn_edge_grasp
+scorer: vn_edge_grasp
+display_name: VN-EdgeGraspNet SE(3)-Equivariant Vector-Neuron Evaluator (ICRA 2023)
+paradigm: equivariant_vn
+venue: ICRA 2023
+official_repo: https://github.com/HaojHuang/Edge-Grasp-Network
+mode: trainable
+checkpoint: vn_edge_grasp
+default_lr: 0.0001
+params:
+  ckpt_step: 105
+  voxel_size: 0.0045
+  ball_radius: 0.05
+  max_neighbors: 128

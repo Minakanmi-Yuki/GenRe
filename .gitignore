@@ -1,0 +1,34 @@
+# Python & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+build/
+dist/
+.eggs/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Datasets, weights, external clones, and run outputs (root-anchored so
+# vendored subpackages such as `genre/third_party/.../data/` stay tracked)
+/data/
+/external/
+/outputs/
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.npy
+!genre/third_party/**/*.npy
+*.tar
+*.tar.gz
+*.zip
+
+# Editor & OS files
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="84" height="22" viewBox="0 0 84 22" role="img" aria-label="Citation">
+  <title>Citation</title>
+  <clipPath id="r"><rect width="84" height="22" rx="4"/></clipPath>
+  <g clip-path="url(#r)">
+    <rect width="25" height="22" fill="#24292f"/>
+    <rect x="25" width="59" height="22" fill="#374151"/>
+  </g>
+  <g transform="translate(6.2 5.2) scale(0.52)" fill="#fb923c">
+    <path d="M5.5 17H9l2-4.2V6H4v7h3.2L5.5 17zm10 0H19l2-4.2V6h-7v7h3.2L15.5 17z"/>
+  </g>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11">
+    <text x="54.5" y="14.8" text-anchor="middle" fill="#f9fafb" font-weight="600">Citation</text>
+  </g>
+</svg>
