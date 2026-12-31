@@ -27,7 +27,8 @@ _PAPER_CITATION_LINES: tuple[str, ...] = (
     "@article{yuan2026genre,",
     "  title   = {Towards Generalist 6-DoF Grasp Quality Estimation via Equivariant "
     "Heterogeneous Graph Networks},",
-    "  author  = {Yuan, Jibao and Zhao, Zixiang and Xu, Wensong and Chen, Shaofei},",
+    "  author  = {Yuan, Jibao and Zhao, Zixiang and Xu, Wensong and Xu, Chao "
+    "and Chen, Xieyuanli and Chen, Longwen and Cheng, Chuang and Chen, Shaofei},",
     "  journal = {arXiv preprint arXiv:2612.38039},",
     "  year    = {2026},",
     "  url     = {https://arxiv.org/abs/2612.38039}",

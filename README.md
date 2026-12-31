@@ -3,7 +3,9 @@
 <h2>GenRe: Towards Generalist 6-DoF Grasp Quality Estimation<br>via Equivariant Heterogeneous Graph Networks</h2>
 
 <p>
-  Jibao Yuan &nbsp;·&nbsp; Zixiang Zhao &nbsp;·&nbsp; Wensong Xu &nbsp;·&nbsp; Shaofei Chen
+  Jibao Yuan<sup>*</sup> &nbsp;·&nbsp; Zixiang Zhao<sup>*</sup> &nbsp;·&nbsp; Wensong Xu &nbsp;·&nbsp; Chao Xu<br>
+  Xieyuanli Chen &nbsp;·&nbsp; Longwen Chen &nbsp;·&nbsp; Chuang Cheng &nbsp;·&nbsp; Shaofei Chen<sup>†</sup><br>
+  <sub>College of Intelligence Science and Technology, National University of Defense Technology &nbsp;·&nbsp; *Equal contribution &nbsp;·&nbsp; †Corresponding author</sub>
 </p>
 
 <p>
@@ -191,7 +193,7 @@ Original code, configurations, benchmark datasets (`jibaoyuan/GenRe-Datasets`), 
 ```bibtex
 @article{yuan2026genre,
   title   = {Towards Generalist 6-DoF Grasp Quality Estimation via Equivariant Heterogeneous Graph Networks},
-  author  = {Yuan, Jibao and Zhao, Zixiang and Xu, Wensong and Chen, Shaofei},
+  author  = {Yuan, Jibao and Zhao, Zixiang and Xu, Wensong and Xu, Chao and Chen, Xieyuanli and Chen, Longwen and Cheng, Chuang and Chen, Shaofei},
   journal = {arXiv preprint arXiv:2612.38039},
   year    = {2026},
   url     = {https://arxiv.org/abs/2612.38039}
